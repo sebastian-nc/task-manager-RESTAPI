@@ -1,9 +1,8 @@
 import { Task } from "../models/task.model"
 
+const tasks: Task[] = [];
 
-let tasks: Task[] = [];
-
-const getAllTasks = (): Task[] => {
+const getAllTasks = () => {
     return tasks;
 };
 
@@ -19,7 +18,31 @@ const createTask = (title: string, description?: string): Task => {
     return newTask;
 };
 
+const updateTaskById = (id: string, task: Partial<Task>): Task | null => {
+    const taskDb = tasks.find((t) => t.id == id);
+    if (!taskDb) return null;
+
+    const updatedTask: Task = {
+        ...taskDb,
+        ...task
+    };
+
+    return updatedTask;
+};
+
+const deleteTask = (id: string): Task | null => {
+    const task = tasks.find((t) => t.id === id);
+    if (!task) {
+        return null;
+    }
+    tasks.splice(tasks.indexOf(task), 1);
+    return task;
+};
+
+
 export default {
     getAllTasks,
-    createTask
+    createTask,
+    deleteTask,
+    updateTaskById
 }

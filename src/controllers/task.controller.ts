@@ -14,3 +14,21 @@ export const createTask = (req: Request, res: Response) => {
     const task = TaskService.createTask(title, description);
     return res.json(task);
 }
+
+export const updateTaskById = (req: Request, res: Response) => {
+    const { id } = req.params;
+    const task = TaskService.updateTaskById(id, req.body);
+    if (task === null) {
+        return res.status(404).json({ message: 'Task not found' });
+    }
+    return res.json(task);
+}
+
+export const deleteTask = (req: Request, res: Response) => {
+    const { id } = req.params;
+    const task = TaskService.deleteTask(id);
+    if (task === null) {
+        return res.status(404).json({ message: 'Task not found' });
+    }
+    return res.json(task);
+}

@@ -5,4 +5,3 @@ export interface Task {
     completed: boolean;
     createdAt: Date;
 };
-
