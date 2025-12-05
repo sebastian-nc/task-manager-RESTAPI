@@ -15,3 +15,7 @@ app.get('/', (req, res) => {
         message: 'Api is running'
     })
 });
+
+import taskRoute from './routes/task.route';
+
+app.use('/api/tasks', taskRoute);
